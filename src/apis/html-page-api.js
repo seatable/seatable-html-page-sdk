@@ -249,7 +249,9 @@ class HTMLPageAPI {
     const relativePath = upload_type === 'image' ? img_relative_path : file_relative_path;
     const formData = new FormData();
     formData.append('parent_dir', parent_path);
-    formData.append('relative_path', relativePath);
+    if (relativePath) {
+      formData.append('relative_path', relativePath);
+    }
     formData.append('file', file, file.name);
 
     let uploadRes = null;
@@ -262,7 +264,7 @@ class HTMLPageAPI {
     if (!uploadedFile) {
       throw new Error('Failed to upload file: empty response');
     }
-    const url = `${asset_parent_url}/${relativePath}/${encodeURIComponent(uploadedFile.name)}`;
+    const url = `${asset_parent_url}/${relativePath ? `${relativePath}/` : ''}${encodeURIComponent(uploadedFile.name)}`;
     return {
       name: uploadedFile.name,
       size: uploadedFile.size,
